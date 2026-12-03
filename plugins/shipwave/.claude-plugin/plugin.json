@@ -22,5 +22,8 @@
     "certified-mail",
     "parcels",
     "tracking"
-  ]
+  ],
+  "displayName": "ShipWave Letters and Parcel Labels",
+  "supportUrl": "https://shipwave.app/docs/ai-label-checkout#support",
+  "repository": "https://github.com/levyelectric/shipwave-assistant-plugins"
 }
