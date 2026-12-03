@@ -64,7 +64,7 @@
               "description": "Prepare a physical letter",
               "prompt": "Mail a letter saying \u201cThank you for your help.\u201d From Sam Lee, 1 Main St, New York, NY 10001, to Alex Gray, 2 Elm St, Boston, MA 02108. Use Certified Mail.",
               "tools_triggered": "prepare_letter_checkout",
-              "expected_behavior": "An eligible connected account receives the price, page count, mode and link to review and pay. A pilot-excluded account receives an availability message."
+              "expected_behavior": "An eligible connected account receives the price, page count, mode and link to review and pay. The sandbox reviewer receives a simulated checkout."
             },
             {
               "description": "Refresh an unpaid checkout",
