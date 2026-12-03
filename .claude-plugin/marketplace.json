@@ -1,0 +1,16 @@
+{
+  "name": "shipwave",
+  "owner": {
+    "name": "Switch Labs",
+    "email": "support@shipwave.app"
+  },
+  "plugins": [
+    {
+      "name": "shipwave",
+      "source": "./plugins/shipwave"
+    }
+  ],
+  "metadata": {
+    "description": "Install ShipWave to mail letters and prepare US parcel labels."
+  }
+}

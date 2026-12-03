@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "shipwave": {
+      "url": "https://shipwave.app/api/mcp/parcel/public"
+    }
+  }
+}

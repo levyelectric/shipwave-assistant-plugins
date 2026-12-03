@@ -1,0 +1,20 @@
+{
+  "name": "shipwave",
+  "interface": {
+    "displayName": "ShipWave"
+  },
+  "plugins": [
+    {
+      "name": "shipwave-shipping",
+      "source": {
+        "source": "local",
+        "path": "./plugins/shipwave-public"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "shipwave",
+  "version": "0.2.2",
+  "description": "Prepare US letters and parcel checkouts, review and pay on ShipWave, and check mailing status and tracking.",
+  "author": {
+    "name": "Switch Labs",
+    "url": "https://shipwave.app"
+  },
+  "homepage": "https://shipwave.app/docs/ai-label-checkout?utm_source=anthropic&utm_medium=directory&utm_campaign=mail-this-pdf",
+  "mcpServers": {
+    "shipwave": {
+      "type": "http",
+      "url": "https://shipwave.app/api/mcp/parcel"
+    }
+  },
+  "privacyPolicyUrl": "https://shipwave.app/privacy",
+  "license": "UNLICENSED",
+  "icon": "./assets/icon.png"
+}

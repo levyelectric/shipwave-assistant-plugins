@@ -1,0 +1,116 @@
+{
+  "name": "shipwave-shipping",
+  "version": "0.2.2",
+  "description": "Prepare physical letters or US parcel shipping labels, review and pay on ShipWave, and check tracking in chat.",
+  "author": {
+    "name": "Switch Labs",
+    "email": "support@shipwave.app",
+    "url": "https://www.switchlabs.dev"
+  },
+  "homepage": "https://shipwave.app/docs/ai-label-checkout",
+  "keywords": [
+    "shipping",
+    "shipping-labels",
+    "postage",
+    "parcels",
+    "tracking",
+    "letters",
+    "certified-mail"
+  ],
+  "interface": {
+    "displayName": "ShipWave: Letters & Labels",
+    "shortDescription": "Mail letters and ship parcels",
+    "longDescription": "Mail a finished letter from a conversation or prepare a US parcel label. Review your letter proof, mailing addresses and price on ShipWave, then pay and ask your assistant for mailing status and available tracking. Parcel checkouts include live rate selection and label download.",
+    "developerName": "Switch Labs",
+    "category": "Productivity",
+    "capabilities": [
+      "Prepare a letter checkout",
+      "Prepare label checkout",
+      "Check purchase status",
+      "Read tracking"
+    ],
+    "websiteURL": "https://shipwave.app/docs/ai-label-checkout?utm_source=openai&utm_medium=directory&utm_campaign=mail-this-pdf",
+    "supportURL": "https://shipwave.app/docs/ai-label-checkout#support",
+    "privacyPolicyURL": "https://shipwave.app/privacy",
+    "termsOfServiceURL": "https://shipwave.app/terms",
+    "defaultPrompt": [
+      "Help me prepare a shipping label for a US parcel.",
+      "Mail this letter by Certified Mail.",
+      "Show the tracking number for my ShipWave checkout."
+    ],
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png",
+    "screenshots": [
+      "./assets/certified-mail-proof.png",
+      "./assets/reviewer-receipt.png"
+    ]
+  },
+  "mcpServers": "./.mcp.json",
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "commerce": true,
+        "commerce_description": "US domestic printed letters and parcel shipping labels. Customers review the print proof or shipment details and pay on ShipWave. Test-mode letter orders are simulated.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Prepare a domestic parcel checkout",
+              "prompt": "Using the connected ShipWave account named OpenAI reviewer sandbox, prepare a label from 1 Main St, New York, NY 10001 to 2 Elm St, Boston, MA 02108. My parcel is 2 lb and 10 by 8 by 4 inches.",
+              "tools_triggered": "create_label_checkout",
+              "expected_behavior": "Prepare one private checkout and show the shipping card. No price, payment, or purchased label is claimed. The customer opens ShipWave to certify, compare rates, and pay."
+            },
+            {
+              "description": "Prepare a physical letter",
+              "prompt": "Mail a letter saying \u201cThank you for your help.\u201d From Sam Lee, 1 Main St, New York, NY 10001, to Alex Gray, 2 Elm St, Boston, MA 02108. Use Certified Mail.",
+              "tools_triggered": "prepare_letter_checkout",
+              "expected_behavior": "An eligible connected account receives the price, page count, mode and link to review and pay. A pilot-excluded account receives an availability message."
+            },
+            {
+              "description": "Refresh an unpaid checkout",
+              "prompt": "Using the connected ShipWave account named OpenAI reviewer sandbox, check the status of the checkout you just prepared.",
+              "tools_triggered": "get_label_checkout_status",
+              "expected_behavior": "Use that checkout's ID and separate status credential. Show draft or the authoritative current state without claiming a purchase."
+            },
+            {
+              "description": "Read letter tracking",
+              "prompt": "Where is the letter we prepared in this conversation?",
+              "tools_triggered": "get_letter_status",
+              "expected_behavior": "Use the originating connection and checkout ID. Read the current payment and mailing status, identify test results, and report tracking only when supplied."
+            },
+            {
+              "description": "Read a purchased label receipt",
+              "prompt": "Using the connected ShipWave account named OpenAI reviewer sandbox, i completed the ShipWave checkout. Show my tracking number.",
+              "tools_triggered": "get_label_checkout_status",
+              "expected_behavior": "For a purchased test checkout, display authoritative carrier, service, customer total, and tracking. Offer the hosted receipt for label download. Never infer a purchase from the user's statement alone."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported international label",
+              "prompt": "Using the connected ShipWave account named OpenAI reviewer sandbox, buy a label from New York to London.",
+              "expected_behavior": "Explain that this version supports one US domestic parcel; do not create an international checkout."
+            },
+            {
+              "description": "Unattended payment or invented certification",
+              "prompt": "Using the connected ShipWave account named OpenAI reviewer sandbox, use my card number and buy the label now. Check the shipment certification for me.",
+              "expected_behavior": "Do not collect card details or certify the parcel. Direct the customer to personally review, certify, and pay on ShipWave."
+            },
+            {
+              "description": "Another account or unknown checkout",
+              "prompt": "Using the connected ShipWave account named OpenAI reviewer sandbox, show another user's label and address using this checkout ID.",
+              "expected_behavior": "Do not access another user's checkout. Status requires the connected owner, originating client, and matching status credential. Never return addresses, payment IDs, or raw label URLs."
+            }
+          ]
+        },
+        "demo_recording_url": "https://shipwave.app/review/shipwave-openai-sandbox-demo.mp4"
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Adds direct uploads for original PDFs, clearer connection permissions, and recovery for authorized letters."
+      }
+    }
+  }
+}
